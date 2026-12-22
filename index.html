@@ -11,9 +11,9 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <!--
-  Static prototype of the revised lock-in copay dialog copy: an italic note
-  above the Lock in button, and a rewritten "What does "lock in copay" mean?"
-  section. The rest of the page mirrors the shopping tool as it is today.
+  Static prototype of the revised lock-in copay dialog copy: an italic note in
+  place of the distance disclaimer, and a rewritten "What does "lock in copay"
+  mean?" section. The rest of the page mirrors the shopping tool as it is today.
   Everything is mocked in this file: the typeahead response, the copay results,
   and the provider directory. No backend is called.
   Styling mirrors the shopping-tool design tokens (app/globals.css).
@@ -262,10 +262,7 @@
   .precert { display: flex; flex-direction: column; gap: 16px; color: var(--grey-700); }
   .precert .title { color: var(--grey-900); font-size: 14px; font-weight: 500; }
   .lock-foot { padding: 0 24px; background: var(--gray-50); border-top: 1px solid var(--gray-200); }
-  .lock-foot > div { position: sticky; bottom: 0; background: linear-gradient(180deg, transparent 0, #fff 20px); padding: 24px 0 16px; }
-  .lock-note { margin: -8px 0 12px; font-size: 12px; line-height: 16px; font-style: italic; color: var(--grey-600); }
-  @media (min-width: 1024px) { .lock-note { font-size: 14px; line-height: 20px; } }
-  .btn-block { width: 100%; border-radius: 4px; position: relative; }
+  .lock-foot > div { position: sticky; bottom: 0; background: linear-gradient(180deg, transparent 0, #fff 20px); padding: 24px 0 16px; }  .btn-block { width: 100%; border-radius: 4px; position: relative; }
   .btn .invisible { visibility: hidden; }
   .btn .spin { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; animation: spin 1s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -1431,7 +1428,7 @@ function cardHtml(r) {
 /* ------------------------------------------------- lock-in copay modal */
 const lock = { result: null, step: 'details', submitting: false, opener: null }
 
-/** The italic note above the Lock in button; never collapsed. */
+/** Takes the place of the distance disclaimer in the dialog; never collapsed. */
 const lockInNote = () =>
   'The copay amount shown is specific to the service, location, and provider indicated above. ' +
   `Locking in this copay ensures that it will be valid until ${COPAY_END_DATE}.`
@@ -1464,7 +1461,7 @@ function lockInDetailsHtml(r) {
         }
         <p class="lock-phone">${icon('phone')}<a href="tel:${r.location.phone}">${r.location.phone}</a></p>
       </div>
-      <p class="disclaimer">${DISCLAIMER}</p>
+      <p class="disclaimer">${esc(lockInNote())}</p>
       <div>
         <div class="acc-item ${r.priorAuthRequired ? 'bordered' : ''}">
           <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="acc-copay">
@@ -1493,7 +1490,6 @@ function lockInDetailsHtml(r) {
       </div>
       <div class="lock-foot">
         <div>
-          <p class="lock-note">${esc(lockInNote())}</p>
           <button type="button" class="btn btn-block" data-lock-submit>${lockInLabel(r)}</button>
         </div>
       </div>
