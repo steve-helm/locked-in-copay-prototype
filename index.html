@@ -1431,12 +1431,12 @@ const lock = { result: null, step: 'details', submitting: false, opener: null }
 /** Takes the place of the distance disclaimer in the dialog; never collapsed. */
 const lockInNote = () =>
   'The copay amount shown is specific to the service, location, and provider indicated above. ' +
-  `Locking in this copay ensures that it will be valid until ${COPAY_END_DATE}.`
+  `A locked-in copay is valid through ${COPAY_END_DATE}.`
 
 /** "What does "lock in copay" mean?", one paragraph per entry. */
 const LOCK_IN_DEFINITION = [
-  'A locked-in copay is a guaranteed price that you pay for a specific visit with a specific provider at a specific address, which you secure before receiving care by selecting the \u201cLock-In Copay\u201d button. The amount shown is the total you\u2019ll pay for your visit.',
-  'Locking in a copay is optional, but it\u2019s useful for care further in the future or if you don\u2019t want to check the price again before your appointment.',
+  'Locking-in a copay guarantees the copay amount you will owe for a specific visit with a specific provider at a specific location. The amount shown is the total you\u2019ll pay for the encounter.',
+  'Locking in a copay is optional, but it\u2019s useful for care further in the future or if you do not want to check the copay amount again before your appointment.',
   'If the provider or location for your visit changes, or if you receive different or additional services during your visit, your copay amount may be different than the current lock-in copay amount.',
 ]
 
